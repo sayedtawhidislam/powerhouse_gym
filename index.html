@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="PowerHouse is Sylhet's neighborhood strength and fitness club. Train with modern equipment, expert coaches, and flexible memberships." />
+  <title>PowerHouse — Built for More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #10100f;
+      --ink-2: #181816;
+      --paper: #f3f0e8;
+      --white: #fffef8;
+      --muted: #a4a096;
+      --paper-muted: #69675f;
+      --orange: #f05223;
+      --orange-dark: #cb3911;
+      --line-dark: rgba(255,255,255,.14);
+      --line-light: rgba(16,16,15,.16);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--ink); color: var(--white); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--orange); font-size: 11px; line-height: 1; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+    .display { margin: 0; font-family: var(--display); font-weight: 900; line-height: .88; letter-spacing: -.035em; text-transform: uppercase; }
+    .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 18px; border: 1px solid transparent; padding: 0 24px; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease; }
+    .btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .btn svg { width: 17px; height: 17px; transition: transform .2s ease; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-outline { background: transparent; border-color: rgba(255,255,255,.45); }
+    .btn-outline:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(16,16,15,.93); border-bottom: 1px solid var(--line-dark); backdrop-filter: blur(14px); }
+    .nav { display: flex; height: 76px; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 11px; color: var(--white); text-decoration: none; }
+    .logo-mark { display: grid; width: 35px; height: 35px; place-items: center; background: var(--orange); clip-path: polygon(0 0,100% 0,80% 100%,0 100%); }
+    .logo-mark svg { width: 21px; height: 21px; }
+    .logo-word { font: 800 23px/1 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+    .logo-word span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 34px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: #c9c6be; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav .btn { min-height: 40px; padding: 0 18px; }
+    .menu-button { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line-dark); background: transparent; color: white; cursor: pointer; }
+    .menu-button svg { width: 20px; }
+
+    .hero { position: relative; min-height: 720px; overflow: hidden; background: #121212; }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,9,.98) 0%, rgba(10,10,9,.82) 35%, rgba(10,10,9,.28) 68%, rgba(10,10,9,.42) 100%), linear-gradient(0deg, rgba(10,10,9,.82) 0%, transparent 35%); }
+    .hero-grid { position: relative; z-index: 1; display: grid; min-height: 720px; grid-template-columns: minmax(0,1.15fr) minmax(260px,.85fr); align-items: center; padding: 72px 0 96px; }
+    .hero-copy { max-width: 760px; }
+    .hero h1 { max-width: 780px; font-size: clamp(78px, 10vw, 142px); }
+    .hero h1 em { display: block; color: var(--orange); font-style: normal; }
+    .hero-intro { display: flex; max-width: 630px; align-items: flex-start; gap: 24px; margin: 30px 0 36px; }
+    .hero-intro::before { content: ""; flex: 0 0 56px; height: 1px; margin-top: 13px; background: rgba(255,255,255,.45); }
+    .hero-intro p { margin: 0; color: #c5c1b8; font-size: 16px; line-height: 1.7; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-side { align-self: end; justify-self: end; margin-bottom: 2px; }
+    .open-card { width: 250px; border: 1px solid var(--line-dark); background: rgba(16,16,15,.62); backdrop-filter: blur(10px); }
+    .open-card-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--line-dark); }
+    .status { display: flex; align-items: center; gap: 8px; color: #d2cfc7; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #68b96b; box-shadow: 0 0 0 4px rgba(104,185,107,.12); }
+    .open-card-top span:last-child { color: var(--muted); font-size: 10px; }
+    .open-time { padding: 20px 18px; }
+    .open-time strong { display: block; font: 800 31px/1 var(--display); text-transform: uppercase; }
+    .open-time small { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-ticker { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; display: flex; overflow: hidden; border-top: 1px solid var(--line-dark); background: rgba(16,16,15,.75); }
+    .ticker-track { display: flex; min-width: max-content; animation: ticker 28s linear infinite; }
+    .ticker-track span { display: flex; align-items: center; gap: 32px; padding: 15px 26px; color: #c8c5bd; font: 700 13px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
+    .ticker-track span::after { content: "+"; color: var(--orange); font-size: 18px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .stats { background: var(--paper); color: var(--ink); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { position: relative; padding: 54px 34px 48px; border-right: 1px solid var(--line-light); }
+    .stat:first-child { border-left: 1px solid var(--line-light); }
+    .stat strong { display: block; font: 900 clamp(48px,5vw,70px)/.9 var(--display); letter-spacing: -.03em; }
+    .stat strong span { color: var(--orange); }
+    .stat p { margin: 13px 0 0; color: var(--paper-muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    .programs { padding: 112px 0 124px; background: var(--paper); color: var(--ink); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
+    .section-heading h2 { max-width: 800px; font-size: clamp(62px,8vw,108px); }
+    .section-heading > p { max-width: 360px; margin: 0 0 8px; color: var(--paper-muted); font-size: 14px; line-height: 1.7; }
+    .program-grid { display: grid; grid-template-columns: repeat(12,1fr); gap: 16px; }
+    .program-card { position: relative; min-height: 430px; overflow: hidden; background: #242421; color: white; }
+    .program-card:nth-child(1) { grid-column: span 5; }
+    .program-card:nth-child(2) { grid-column: span 4; }
+    .program-card:nth-child(3) { grid-column: span 3; }
+    .program-visual { position: absolute; inset: 0; opacity: .5; transition: transform .5s ease, opacity .5s ease; }
+    .program-card:hover .program-visual { transform: scale(1.04); opacity: .68; }
+    .program-visual::before, .program-visual::after { content: ""; position: absolute; }
+    .strength-bg { background: radial-gradient(circle at 70% 30%,#73503f 0,transparent 35%), linear-gradient(135deg,#252523,#0f0f0f); }
+    .strength-bg::before { width: 280px; height: 280px; right: -30px; bottom: 50px; border: 38px solid rgba(240,82,35,.7); border-radius: 50%; }
+    .strength-bg::after { width: 320px; height: 24px; right: -20px; bottom: 178px; background: rgba(255,255,255,.28); transform: rotate(-14deg); }
+    .hiit-bg { background: linear-gradient(145deg,#8e2c11,#22150f 56%,#111); }
+    .hiit-bg::before { inset: -30% 20% 0 -20%; border: 2px solid rgba(255,255,255,.25); transform: rotate(35deg); }
+    .hiit-bg::after { width: 170px; height: 170px; right: -20px; top: 70px; border: 45px solid rgba(0,0,0,.28); border-radius: 50%; }
+    .mobility-bg { background: radial-gradient(circle at 50% 40%,#6f7254,transparent 34%), linear-gradient(#303326,#111); }
+    .mobility-bg::before { width: 180px; height: 360px; left: 50%; top: 100px; border: 2px solid rgba(255,255,255,.2); border-radius: 50%; transform: translateX(-50%) rotate(-20deg); }
+    .program-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 25px; background: linear-gradient(0deg,rgba(0,0,0,.9),transparent 63%); }
+    .program-number { align-self: flex-end; color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .15em; }
+    .program-card h3 { margin: 0 0 10px; font: 800 clamp(34px,4vw,50px)/.9 var(--display); text-transform: uppercase; }
+    .program-card p { max-width: 360px; margin: 0; color: #c5c2bb; font-size: 13px; line-height: 1.6; }
+    .program-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: white; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .program-link span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(255,255,255,.35); transition: background .2s; }
+    .program-link:hover span { background: var(--orange); border-color: var(--orange); }
+
+    .hours { padding: 112px 0; background: var(--ink); }
+    .hours .section-heading h2 { max-width: 710px; font-size: clamp(58px,7vw,96px); }
+    .hours .section-heading > p { color: var(--muted); }
+    .hours-grid { display: grid; grid-template-columns: 1.3fr .7fr; border: 1px solid var(--line-dark); }
+    .hours-card { min-height: 315px; padding: 34px; }
+    .hours-card + .hours-card { border-left: 1px solid var(--line-dark); }
+    .hours-card.primary { background: var(--orange); }
+    .hours-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .hours-index { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+    .hours-pill { border: 1px solid currentColor; border-radius: 999px; padding: 6px 10px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .hours-card h3 { margin: 70px 0 10px; font: 900 clamp(39px,5vw,65px)/.9 var(--display); text-transform: uppercase; }
+    .hours-card p { margin: 0; color: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
+    .hours-card.closed { color: #b2afa7; }
+
+    .pricing { padding: 112px 0 124px; background: var(--paper); color: var(--ink); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line-light); border-left: 1px solid var(--line-light); }
+    .price-card { position: relative; display: flex; min-height: 480px; flex-direction: column; padding: 34px; border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+    .price-card.featured { background: var(--ink); color: var(--white); transform: translateY(-14px); box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+    .popular { position: absolute; top: 0; right: 0; padding: 8px 13px; background: var(--orange); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .price-name { margin: 0 0 40px; color: var(--paper-muted); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .featured .price-name { color: var(--muted); }
+    .price { display: flex; align-items: end; gap: 6px; margin-bottom: 28px; }
+    .price strong { font: 900 62px/.85 var(--display); letter-spacing: -.03em; }
+    .price small { padding-bottom: 5px; color: var(--paper-muted); font-size: 11px; }
+    .featured .price small { color: var(--muted); }
+    .price-card ul { display: grid; gap: 14px; margin: 0 0 32px; padding: 25px 0 0; border-top: 1px solid currentColor; list-style: none; opacity: .72; }
+    .price-card li { display: flex; gap: 11px; font-size: 13px; }
+    .price-card li::before { content: "+"; color: var(--orange); font-weight: 800; }
+    .price-card .btn { width: 100%; margin-top: auto; border-color: var(--line-light); background: transparent; color: var(--ink); }
+    .price-card .btn:hover { background: var(--ink); color: white; }
+    .price-card.featured .btn { background: var(--orange); color: white; }
+    .price-card.featured .btn:hover { background: var(--orange-dark); }
+
+    .tools { padding: 112px 0; background: #dcd7ca; color: var(--ink); }
+    .tool-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: start; }
+    .tool-copy h2 { font-size: clamp(57px,7vw,96px); }
+    .tool-copy > p { max-width: 430px; color: var(--paper-muted); font-size: 14px; line-height: 1.7; }
+    .calc-card { padding: 34px; background: var(--paper); border: 1px solid var(--line-light); }
+    .calc-card h3 { margin: 0 0 6px; font: 800 30px/1 var(--display); text-transform: uppercase; }
+    .calc-card > p { margin: 0 0 26px; color: var(--paper-muted); font-size: 12px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
+    .field { display: grid; gap: 7px; }
+    .field label { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .field input, .field select { width: 100%; height: 49px; border: 1px solid var(--line-light); border-radius: 0; outline: 0; background: transparent; color: var(--ink); padding: 0 14px; }
+    .field input:focus, .field select:focus { border-color: var(--orange); }
+    .calc-grid .btn { margin-top: 17px; grid-column: 1 / -1; }
+    .calc-result { display: none; margin: 18px 0 0; padding: 18px; border-left: 3px solid var(--orange); background: #e7e2d7; color: var(--paper-muted); font-size: 13px; line-height: 1.6; }
+    .calc-result.show { display: block; }
+
+    .join { position: relative; overflow: hidden; padding: 120px 0; background: var(--orange); color: white; }
+    .join::before { content: "POWER"; position: absolute; right: -30px; bottom: -85px; color: rgba(0,0,0,.08); font: 900 260px/.8 var(--display); letter-spacing: -.05em; }
+    .join-grid { position: relative; display: grid; grid-template-columns: 1fr .85fr; gap: 100px; }
+    .join h2 { max-width: 760px; font-size: clamp(70px,9vw,126px); }
+    .join-copy p { max-width: 500px; margin: 25px 0 0; color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.7; }
+    .join-form { display: grid; gap: 14px; align-self: center; }
+    .join-form input, .join-form select { width: 100%; height: 54px; border: 0; border-bottom: 1px solid rgba(255,255,255,.55); border-radius: 0; outline: none; background: transparent; color: white; padding: 0 2px; }
+    .join-form input::placeholder { color: rgba(255,255,255,.72); }
+    .join-form select { color: white; }
+    .join-form select option { color: var(--ink); }
+    .join-form .btn { margin-top: 12px; background: var(--ink); }
+    .join-form .btn:hover { background: #2a2926; }
+    .success { display: none; align-self: center; padding: 30px; border: 1px solid rgba(255,255,255,.5); }
+    .success.show { display: block; }
+    .success h3 { margin: 0 0 10px; font: 800 36px/1 var(--display); text-transform: uppercase; }
+    .success p { margin: 0 0 22px; color: rgba(255,255,255,.82); font-size: 13px; }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .success .btn { background: var(--ink); }
+
+    footer { padding: 58px 0 30px; background: var(--ink); }
+    .footer-top { display: grid; grid-template-columns: 1.4fr repeat(2,.6fr); gap: 60px; padding-bottom: 50px; border-bottom: 1px solid var(--line-dark); }
+    .footer-brand p { max-width: 330px; margin: 18px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .footer-column h4 { margin: 0 0 17px; color: #eeeae1; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-column a, .footer-column span { display: block; margin: 10px 0; color: var(--muted); font-size: 13px; text-decoration: none; }
+    .footer-column a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 30px; padding-top: 27px; color: #716e67; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .whatsapp { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: grid; width: 54px; height: 54px; place-items: center; border-radius: 50%; background: #24b75b; color: white; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s; }
+    .whatsapp:hover { transform: translateY(-3px); }
+    .whatsapp svg { width: 25px; height: 25px; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; position: fixed; top: 76px; right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 22px 24px 32px; background: var(--ink); border-bottom: 1px solid var(--line-dark); }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--line-dark); }
+      .nav-links a { display: block; padding: 18px 4px; font-size: 13px; }
+      .menu-button { display: grid; }
+      .nav-actions .btn { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-side { display: none; }
+      .program-card:nth-child(1), .program-card:nth-child(2) { grid-column: span 6; }
+      .program-card:nth-child(3) { grid-column: span 12; min-height: 340px; }
+      .tool-layout, .join-grid { grid-template-columns: 1fr; gap: 50px; }
+      .join-form { max-width: 650px; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 32px,1240px); }
+      .nav { height: 68px; }
+      .nav-links { top: 68px; }
+      .logo-word { font-size: 21px; }
+      .hero, .hero-grid { min-height: 680px; }
+      .hero-grid { padding: 65px 0 100px; align-items: center; }
+      .hero h1 { font-size: clamp(68px,22vw,98px); }
+      .hero-media img { object-position: 61% center; }
+      .hero-media::after { background: linear-gradient(90deg,rgba(10,10,9,.95),rgba(10,10,9,.36)),linear-gradient(0deg,rgba(10,10,9,.85),transparent 50%); }
+      .hero-intro { gap: 14px; margin-top: 24px; }
+      .hero-intro::before { flex-basis: 28px; }
+      .hero-buttons .btn { flex: 1; padding: 0 16px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .stat { padding: 34px 20px; border-bottom: 1px solid var(--line-light); }
+      .programs, .hours, .pricing, .tools { padding: 80px 0; }
+      .section-heading { display: block; margin-bottom: 34px; }
+      .section-heading > p { margin-top: 20px; }
+      .program-card:nth-child(n) { grid-column: span 12; min-height: 370px; }
+      .hours-grid { grid-template-columns: 1fr; }
+      .hours-card { min-height: 260px; padding: 28px; }
+      .hours-card + .hours-card { border-top: 1px solid var(--line-dark); border-left: 0; }
+      .hours-card h3 { margin-top: 55px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .price-card { min-height: 430px; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .calc-card { padding: 24px; }
+      .join { padding: 85px 0; }
+      .join::before { font-size: 150px; }
+      .footer-top { grid-template-columns: 1fr; gap: 35px; }
+      .footer-bottom { flex-direction: column; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ticker-track { animation: none; } * { transition-duration: 0s !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="logo" href="#top" aria-label="PowerHouse home">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/></svg></span>
+        <span class="logo-word">Power<span>House</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#hours">Opening hours</a></li>
+        <li><a href="#pricing">Membership</a></li>
+        <li><a href="#tools">Fitness tool</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn" href="#join">Start free trial</a>
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media"><img src="/powerhouse-hero.png" alt="Athletes training with battle ropes at PowerHouse gym" /></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Sylhet's strength community</p>
+          <h1 class="display">Built to be <em>more.</em></h1>
+          <div class="hero-intro"><p>A no-nonsense training ground with serious equipment, expert guidance, and a community that keeps you moving forward.</p></div>
+          <div class="hero-buttons">
+            <a class="btn" href="#join">Claim free pass <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline" href="#programs">Explore programs</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="open-card">
+            <div class="open-card-top"><span class="status"><i class="status-dot"></i>Open today</span><span>6 days/week</span></div>
+            <div class="open-time"><strong>4:00 — 10:00 PM</strong><small>Saturday through Thursday</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-ticker" aria-hidden="true"><div class="ticker-track"><span>Strength training</span><span>Modern equipment</span><span>Expert coaching</span><span>Real community</span><span>Strength training</span><span>Modern equipment</span><span>Expert coaching</span><span>Real community</span></div></div>
+    </section>
+
+    <section class="stats" aria-label="Gym statistics">
+      <div class="shell stats-grid">
+        <div class="stat"><strong>3K<span>+</span></strong><p>Active members</p></div>
+        <div class="stat"><strong>15<span>+</span></strong><p>Modern machines</p></div>
+        <div class="stat"><strong>06</strong><p>Days every week</p></div>
+        <div class="stat"><strong>100<span>%</span></strong><p>Committed to you</p></div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Choose your discipline</p><h2 class="display">Work with purpose.</h2></div>
+          <p>Whatever your starting point, our training floor gives you the space, structure, and support to build momentum.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program-card"><div class="program-visual strength-bg"></div><div class="program-overlay"><span class="program-number">01 / 03</span><div><h3>Strength</h3><p>Free weights, racks, platforms, and progressive sessions for stronger movement.</p><a class="program-link" href="#join" data-interest="Strength training"><span>→</span> Book a trial</a></div></div></article>
+          <article class="program-card"><div class="program-visual hiit-bg"></div><div class="program-overlay"><span class="program-number">02 / 03</span><div><h3>HIIT & cardio</h3><p>High-output conditioning that improves endurance and keeps every session focused.</p><a class="program-link" href="#join" data-interest="HIIT and cardio"><span>→</span> Book a trial</a></div></div></article>
+          <article class="program-card"><div class="program-visual mobility-bg"></div><div class="program-overlay"><span class="program-number">03 / 03</span><div><h3>Mobility</h3><p>Move well, recover faster, and build the range your training needs.</p><a class="program-link" href="#join" data-interest="Mobility training"><span>→</span> Book a trial</a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours" id="hours">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Train on your schedule</p><h2 class="display">Six days. One goal.</h2></div>
+          <p>No complicated timetable. Come in, put in the work, and leave stronger than you arrived.</p>
+        </div>
+        <div class="hours-grid">
+          <article class="hours-card primary"><div class="hours-card-top"><span class="hours-index">Days 01 — 06</span><span class="hours-pill">Open for training</span></div><h3>Saturday — Thursday</h3><p>4:00 PM — 10:00 PM</p></article>
+          <article class="hours-card closed"><div class="hours-card-top"><span class="hours-index">Day 07</span><span class="hours-pill">Closed</span></div><h3>Friday</h3><p>Rest. Recover. Return stronger.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Straightforward membership</p><h2 class="display">Your goals. Your plan.</h2></div>
+          <p>No hidden fees or confusing commitments. Choose the level that meets you where you are.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card"><p class="price-name">Basic access</p><div class="price"><strong>৳500</strong><small>/ month</small></div><ul><li>Gym floor access</li><li>Open-hours training</li><li>Locker facilities</li></ul><a class="btn" href="#join" data-interest="Basic membership">Choose basic</a></article>
+          <article class="price-card featured"><span class="popular">Most popular</span><p class="price-name">Pro membership</p><div class="price"><strong>৳1,000</strong><small>/ month</small></div><ul><li>Full gym access</li><li>All training zones</li><li>Weekly guest pass</li><li>Progress check-ins</li></ul><a class="btn" href="#join" data-interest="Pro membership">Choose pro</a></article>
+          <article class="price-card"><p class="price-name">Elite membership</p><div class="price"><strong>৳2,000</strong><small>/ month</small></div><ul><li>Everything in Pro</li><li>All machine access</li><li>Priority coach support</li><li>Recovery guidance</li></ul><a class="btn" href="#join" data-interest="Elite membership">Choose elite</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools" id="tools">
+      <div class="shell tool-layout">
+        <div class="tool-copy"><p class="eyebrow">Know your baseline</p><h2 class="display">Numbers that move you.</h2><p>Use this quick estimate to understand your BMI and daily maintenance calories. It is a starting point—not a substitute for professional advice.</p></div>
+        <div class="calc-card">
+          <h3>Body metrics calculator</h3><p>Enter your current details for an instant estimate.</p>
+          <form class="calc-grid" id="calculator">
+            <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" min="100" max="250" placeholder="170" required /></div>
+            <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" min="30" max="300" placeholder="70" required /></div>
+            <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="14" max="90" placeholder="25" required /></div>
+            <div class="field"><label for="sex">Sex</label><select id="sex" name="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+            <div class="field"><label for="activity">Activity level</label><select id="activity" name="activity"><option value="1.2">Mostly sitting</option><option value="1.45">Light activity</option><option value="1.65">Active</option></select></div>
+            <button class="btn" type="submit">Calculate my estimate</button>
+          </form>
+          <p class="calc-result" id="calcResult" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <div class="shell join-grid">
+        <div class="join-copy"><p class="eyebrow" style="color:white">Your first session is on us</p><h2 class="display">Ready to show up?</h2><p>Book a free trial pass. No card, no pressure—just bring your training gear and see what PowerHouse feels like.</p></div>
+        <form class="join-form" id="trialForm">
+          <input name="name" aria-label="Full name" placeholder="Full name" required autocomplete="name" />
+          <input name="phone" type="tel" aria-label="Phone or WhatsApp number" placeholder="Phone / WhatsApp number" required autocomplete="tel" />
+          <input name="interest" id="interest" aria-label="Interested in" placeholder="Interested in (program or plan)" />
+          <select name="goal" aria-label="Main goal"><option>Goal: Build strength</option><option>Goal: Lose weight</option><option>Goal: Improve fitness</option><option>Goal: Explore the gym</option></select>
+          <button class="btn" type="submit">Claim my free pass <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="success" id="success"><h3>Your pass is ready.</h3><p>Choose how you would like to send your request to our front desk.</p><div class="success-actions"><a class="btn" id="waLink" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-outline" id="emailLink">Send by email</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/></svg></span><span class="logo-word">Power<span>House</span></span></a><p>Built for people who want more from their training, their time, and themselves.</p></div>
+        <div class="footer-column"><h4>Navigate</h4><a href="#programs">Programs</a><a href="#hours">Opening hours</a><a href="#pricing">Membership</a></div>
+        <div class="footer-column"><h4>Find us</h4><span>Shahjalal Market, 2nd Floor</span><a href="tel:+8801726499386">01726 499386</a><a href="mailto:powerhouse@gmail.com">powerhouse@gmail.com</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PowerHouse. All rights reserved.</span><span>Sylhet, Bangladesh</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/8801726499386" target="_blank" rel="noopener" aria-label="Chat with PowerHouse on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.7c-.2.2-.1.4 0 .6.5.9 1.2 1.6 2 2.1.2.1.4.2.6 0l.8-1c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .5-.2 1.4-.7 1.8-.5.5-1.2.8-2 .7-1.1-.1-2.7-.7-4.5-2.3-1.5-1.4-2.5-3.1-2.7-4.3-.2-.8.1-1.4.4-1.8Z"/></svg></a>
+
+  <script>
+    const gym = { phone: "8801726499386", email: "powerhouse@gmail.com" };
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("click", event => {
+      const link = event.target.closest("[data-interest]");
+      if (link) document.getElementById("interest").value = link.dataset.interest;
+    });
+    document.getElementById("calculator").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const height = Number(form.height.value);
+      const weight = Number(form.weight.value);
+      const age = Number(form.age.value);
+      const bmi = weight / ((height / 100) ** 2);
+      const bmr = 10 * weight + 6.25 * height - 5 * age + (form.sex.value === "m" ? 5 : -161);
+      const category = bmi < 18.5 ? "below the healthy range" : bmi < 25 ? "in the healthy range" : bmi < 30 ? "above the healthy range" : "well above the healthy range";
+      const result = document.getElementById("calcResult");
+      result.textContent = `Your estimated BMI is ${bmi.toFixed(1)} (${category}). Estimated maintenance intake: ${Math.round(bmr * Number(form.activity.value) / 10) * 10} kcal per day.`;
+      result.classList.add("show");
+    });
+    document.getElementById("trialForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = `Hi PowerHouse, I'm ${form.name.value}. Phone: ${form.phone.value}. I'm interested in ${form.interest.value || "a free trial pass"}. ${form.goal.value}.`;
+      document.getElementById("waLink").href = `https://wa.me/${gym.phone}?text=${encodeURIComponent(message)}`;
+      document.getElementById("emailLink").href = `mailto:${gym.email}?subject=${encodeURIComponent("Free trial request")}&body=${encodeURIComponent(message)}`;
+      form.style.display = "none";
+      document.getElementById("success").classList.add("show");
+    });
+  </script>
+</body>
+</html>
